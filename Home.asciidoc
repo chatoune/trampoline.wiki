@@ -34,8 +34,8 @@ Here is the steps used by the algorithm to generate the OS files.
 . Build the RESOURCES list and set its attributes
 . Concatenate the TASKS, ISRS and RESOURCES lists into a single one (PRIORITIZED)
 . Sort the PRIORITIZE list bu ascending PRIORITY attribute
-. Reassign objects priorities
-
+. Reassign objects priorities (From 1 to ..)
+. Compute different data related to processes and resources
 
 OIL files contains either OSEK or AUTOSAR OS description information.
 
@@ -138,3 +138,57 @@ Moreover the priority of an ISR is always greater than the priority of a task.
 For each resource, build the list of the tasks and isrs that are using the resource.
 
 The assigned priority is the highest priority of the processes that are using the resource to which we add 1.
+
+===== Compute different data related to processes and resources
+The script extract the following informations from the data
+
+.Table Data set by the script
+|===
+| Data | Definition
+
+| PRIO2
+| List of Tasks, Resources and ISRs sorted ascending with priority reattribution starting with priority 1.
+
+| MAX_JOB_AMONG_PRIORITIES
+| Contains the maximum number of tasks per priority (including the nunmber of activations)
+
+| NUMBER_OF_PRIORITIES
+| Number of priorities used for tasks, resources and ISRs
+
+| READY_LIST_SIZE
+| Contains the tasks, ISR, and Resource (including the number of activations for each task)
+
+| BASICTASKS
+| Contains all the basic tasks of the system
+
+| EXTENDEDTASKS
+| Contains all the extended tasks of the system (compatible with the WaitEvent mechanism)
+
+| TASKS
+| List all the tasks in the OS, basic and extended
+
+| PROCESSES
+| List all the processes in the SO, basic  and extended tasks, plus ISR of category 2
+
+| highest_priority_task_uses_resource
+| Contains the highest task's priority that is using a resource
+
+| OS::RESSCHEDULERPRIORITY
+| Stores the highest task priority, it will be used to set the scheduler resource priority (+1)
+
+| RESOURCES
+| Contains all the resources sued by the OS
+
+| ISRS1
+| List of ISR of category 1
+
+| ISR2
+| List of ISR of Category 2
+
+| CORES[n]
+| Contains two attributes, TASKS and ISRS which respectively lists all the tasks and ISRs assigned to each core. If there is only one application, only the core numbered 0 is used.
+
+|
+|
+|===
+
