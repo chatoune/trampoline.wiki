@@ -14,3 +14,36 @@ Once the file has been parsed, a set of scripts are used to generate all the sou
 === OIL main script
 The main script is located in the "trampoline/goil" directory and is called "root.goilTemplate".
 
+OIL files contains either OSEK or AUTOSAR OS description information.
+The script determines which kind based on the OIL_VERSION value, the variable AUTOSAR is created based on this version.
+The following table gives a summary of the versions.
+
+.Table OS Versions
+|===
+| OS_VERSION | Kind of OS
+
+| 2.5 | OSEK
+| 3.1 | AUTOSAR
+| 4.0 | AUTOSAR
+|===
+
+The script will then build lists of objects using the content extracted from the OIL file.
+To ease the process, the scripts check all lists and creates an empty one if the information is not in the OIL script.
+The following list are used in the scripts:
+
+* APPMODE
+* TASK
+* ISR
+* EVENT
+* COUNTER
+* ALARM
+* RESOURCE
+* MESSAGE
+* APPLICATION
+* SCHEDULETABLE
+* IOC
+* TRANSACTION
+* OBJECT
+* SPINLOCK
+
+rr
