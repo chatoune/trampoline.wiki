@@ -1,0 +1,10 @@
+Writing Documentation using AsciiDoc
+====================================
+Eddy DERICK <eddy.derick@bovoev.com>
+V0.1, July 2019
+
+
+Source code generation scripts
+The main program is the file "root.goilTemplate"
+
+OIL version
