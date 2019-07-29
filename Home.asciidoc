@@ -1,10 +1,16 @@
-Porting trampoline to the MPC574xP target
-=========================================
+= Porting trampoline to the MPC574xP platform
+===========================================
 Eddy DERICK <eddy.derick@bovoev.com>
 V0.1, July 2019
 
+This document details all the steps to port the trampoline RTOS to the MPC574xP platform.
+The OSEK compatibility for the first one being implemented followed by the AUTOSAR compatibility layer.
+All the test have been done on the "DEVKIT-MPC5744P" available on NXP's website.
 
-Source code generation scripts
-The main program is the file "root.goilTemplate"
+== Understanding the OIL parser
+The OIL parser generates lists of objects which are filled with the informùations conatined in the OIL file.
+Once the file has been parsed, a set of scripts are used to generate all the source, compiler and linker files.
 
-OIL version
+=== OIL main script
+The main script is located in the "trampoline/goil" directory and is called "root.goilTemplate".
+
