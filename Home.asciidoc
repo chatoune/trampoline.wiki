@@ -18,11 +18,11 @@ There are limits to the OS depending on it conformance class.
 |===
 | | BCC1 | BCC2 | ECC1 | ECC2
 
-| Multiple requesting of task activation | no | yes | Basic task (BT): no +
+| Multiple requesting of task activation ^|no ^|yes | Basic task (BT): no +
 Extended task (ET): no | BT: yes +
 ET: no
 
-| Number of tasks which are not in the suspended state 2+>| 8 2+>| 16 +
+| Number of tasks which are not in the suspended state 2+|8 2+>| 16 +
 (any combination of BT/ET)
 
 | More than one task per priority | no | yes | no +
